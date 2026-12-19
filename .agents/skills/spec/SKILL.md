@@ -43,6 +43,6 @@ Downstream: `/tech` consumes 「行为对照」, 「留给技术设计的问题�
 ## Notes
 
 - **No derived documents.** An index of what the directory already lists is a second copy that drifts. `changes/` is the in-flight list and `archive/` the absorbed one — there is no status field; the directory says where a change is. The appendix 「对基线的影响」 is its merge plan. `/archive` reads these directly.
-- **Section numbers are an API.** Change specs cite them in the appendix and `/archive` merges by them. Don't renumber a baseline casually; if `/archive` must, it fixes the citations.
+- **Section numbers are contiguous and are an API.** Deleting a section renumbers everything after it — never leave a gap, a gap reads like something was removed by mistake — and every § reference in the same file and in neighboring docs is updated in the same pass. Change specs cite the baseline's current numbers in the appendix; `/archive` re-checks them when it merges and renumbers again if the merge removes a section.
 - **The appendix is the archive contract.** The change author writes it while the intent is fresh and keeps it current while developing; `/archive` executes the list instead of re-deriving the merge.
 - **Never fill a section for the template's sake.** An empty section is a bug; a deleted section is a decision.
