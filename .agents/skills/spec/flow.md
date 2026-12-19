@@ -44,7 +44,7 @@ Each step checks its own gate first and stops when it fails — never write down
 
 - **No baseline, no change.** A change spec without a baseline `spec.md` has no 「现状」 to quote and nothing to be archived into. If it is missing, stop and ask which case applies:
   1. **New feature** → write the baseline first and ship it; changes come later.
-  2. **Feature exists in code but was never spec'd** → generate the baseline from the code first (`/spec <feature>` derives the behavior and describes it in product language), have the owner skim it, then write the change against it. One extra step now beats a baseline nobody trusts.
+  2. **Feature exists in code but was never spec'd** → generate the baseline from the code first (`/spec <feature>` extracts the rules in product language and asks the owner for the why and the trade-offs — a transcription of the code is not a baseline), have the owner skim it, then write the change against it. One extra step now beats a baseline nobody trusts.
   3. **It's tiny** → the smallest honest baseline is 「背景与目标」+「边界与取舍」+「功能描述」; everything else may be deleted. Then the change.
 - **No spec, no tech.** A missing baseline `tech.md` follows the same pattern: derive it from the code, don't skip it.
 - **Small change, one doc.** `/spec` and `/tech` share the four criteria and the one combined file; whoever runs second finds it and stops. If a criterion breaks mid-draft, split into `.spec.md` + `.tech.md`.
