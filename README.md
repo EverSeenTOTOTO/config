@@ -25,10 +25,16 @@ Bootstrap is manual by necessity — the skill that automates setup has to be pl
 
 ## Skills
 
-Two top-level skills live in [`.agents/skills/`](.agents/skills/), deployed by symlinking into `~/.claude/skills/`. One-liners here — details live in each `SKILL.md`:
+Six top-level skills live in [`.agents/skills/`](.agents/skills/), deployed by symlinking into `~/.claude/skills/`. One-liners here — details live in each `SKILL.md`:
 
 - **`/land`** — machine bootstrap; `/land <domain>` runs a single domain
 - **`/deploy`** — ship a project to the server: push 1dev, pull+build on the server, reload pm2
+- **`/spec`** — write a product spec in product language: a feature's baseline `spec.md` or a change under `changes/`; a small change as one combined spec+tech doc
+- **`/tech`** — write the design a newcomer can implement from: `tech.md` (overview + backend), `tech.api.md` (the contract), `tech.frontend.md` (the client)
+- **`/code-review`** — review a diff against its spec and tech, reading the docs as of that revision; run the project's lint and tests; walk a lead's heuristics
+- **`/archive`** — fold shipped changes back into the baseline and move them to `archive/`
+
+The four SDD skills share one map, [`spec/flow.md`](.agents/skills/spec/flow.md) — steps, artifacts, gates. `/code-review` shadows the bundled skill of the same name; the bundled `/review` stays available.
 
 ## Scripts
 
@@ -40,7 +46,11 @@ Two top-level skills live in [`.agents/skills/`](.agents/skills/), deployed by s
 .
 ├── .agents/skills/              # agent skills, tool-agnostic by design
 │   ├── land/                    #   /land — machine bootstrap, one dir per domain
-│   └── deploy/                  #   /deploy — push 1dev, build on server, reload pm2
+│   ├── deploy/                  #   /deploy — push 1dev, build on server, reload pm2
+│   ├── spec/                    #   /spec — product spec; flow.md maps the SDD steps
+│   ├── tech/                    #   /tech — design: backend, api contract, frontend
+│   ├── code-review/             #   /code-review — diff vs spec/tech; heuristics/ per category
+│   └── archive/                 #   /archive — absorb shipped changes into the baseline
 ├── .config/
 │   ├── nvim/                    # full nvim distro (core/plugins/config)
 │   └── pip/
