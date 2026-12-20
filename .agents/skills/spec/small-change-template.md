@@ -3,7 +3,7 @@
 > 负责人：<@who>　更新：<yyyy-mm-dd>
 > 基线：[spec.md](../spec.md) · [tech.md](../tech.md)
 >
-> spec 与 tech 合一，只在变更够小时使用：不新增业务状态、不改既有规则的语义、影响面在单个功能点内、不引入新依赖或选型。任一不满足就拆成 .spec.md + .tech.md。
+> spec 与 tech 合一的小变更文档。
 
 ## 1. 动机与范围
 
